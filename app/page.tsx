@@ -1,7 +1,8 @@
 import Education from "./sections/Education";
 import Hero from "./sections/Hero";
 import Skills from "./sections/Skill";
-import Projects from "./sections/Projects"
+import Projects from "./sections/Projects";
+import Contact from "./sections/Contact";
 
 export default function Page() {
   return (
@@ -22,6 +23,8 @@ export default function Page() {
       <section id="education" className="scroll-mt-20">
         <Education />
       </section>
+
+      <Contact />
     </main>
   );
 }

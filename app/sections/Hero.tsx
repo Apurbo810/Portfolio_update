@@ -33,11 +33,11 @@ export default function Hero() {
         {/* Left Side */}
         <div key={resetKey} className="typewriter max-w-xl">
           <h1 className="text-5xl font-bold text-white">
-            Hi, I'm Apurbo
+            Hi, I&apos;m Apurbo
           </h1>
 
           <p className="py-6 text-white/70">
-            I'm{" "}
+            I&apos;m{" "}
             <span className="text-rotate duration-2000">
               <span>
                 <span className="text-teal-800 px-2">Developer</span>

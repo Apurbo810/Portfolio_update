@@ -1,6 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
+
+const skillIcons = [
+  "react", "nextjs", "node", "typescript", "javascript", "tailwind",
+  "html", "git", "css", "laravel", "PHP", "npm", "bootstrap", "vuejs",
+  "xampp", "postgresql", "mysql", "postman", "figma", "shadcnui", "motion-one",
+];
+
+declare global {
+  interface Window {
+    TagCanvas?: {
+      Start: (canvasId: string, tagId: string, options: Record<string, unknown>) => void;
+    };
+  }
+}
 
 export default function SkillSphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,10 +27,8 @@ export default function SkillSphere() {
   
     script.onload = () => {
       if (typeof window !== "undefined") {
-        // @ts-ignore
         if (window.TagCanvas && canvasRef.current) {
           try {
-            // @ts-ignore
             window.TagCanvas.Start("skillSphere", "skillTags", {
               textColour: null,
               outlineColour: "transparent",
@@ -55,28 +68,20 @@ export default function SkillSphere() {
       {/* Tags */}
       <div id="skillTags" className="hidden">
         <ul>
-          <li><a href="#"><img src="/skill_icons/react.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/nextjs.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/node.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/typescript.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/javascript.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/tailwind.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/html.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/git.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/css.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/laravel.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/PHP.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/npm.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/bootstrap.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/vuejs.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/xampp.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/postgresql.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/mysql.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/postman.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/figma.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/shadcnui.svg" width={40} height={40} /></a></li>
-          <li><a href="#"><img src="/skill_icons/motion-one.svg" width={40} height={40} /></a></li>
-          
+          {skillIcons.map((icon) => (
+            <li key={icon}>
+              <a href="#">
+                <Image
+                  src={`/skill_icons/${icon}.svg`}
+                  alt=""
+                  width={40}
+                  height={40}
+                  loading="eager"
+                  unoptimized
+                />
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 

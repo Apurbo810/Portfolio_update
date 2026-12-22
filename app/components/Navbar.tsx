@@ -8,6 +8,7 @@ const links = [
   { name: "Skills", id: "skills" },
   { name: "Projects", id: "projects" },
   { name: "Education", id: "education" },
+  { name: "Contact", id: "contact" },
 ];
 
 export default function Navbar() {

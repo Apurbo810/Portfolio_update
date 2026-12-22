@@ -3,11 +3,12 @@
 import { motion } from "framer-motion";
 import React from "react";
 import SkillCategory from "./skills/SkillCategory";
+import type { SkillCategoryType } from "../data/skills";
 
 interface SkillSectionProps {
   title: string;
   description: string;
-  skills: any[];
+  skills: SkillCategoryType[];
   visual: React.ReactNode;
   reverse?: boolean;
   background?: string;
@@ -131,7 +132,7 @@ export default function SkillSection({
               }}
               className="space-y-8"
             >
-              {skills.map((cat: any) => (
+              {skills.map((cat) => (
                 <motion.div
                   key={cat.title}
                   variants={{
