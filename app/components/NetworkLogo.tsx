@@ -66,7 +66,7 @@ export default function NetworkPCIcon() {
 
   return (
     <div className="w-full max-w-[600px] mx-auto">
-      <svg viewBox="0 0 560 420" className="h-auto w-full scale-[1.2] overflow-visible" role="img" aria-label="A main PC pinging two connected PCs">
+      <svg viewBox="0 0 560 420" className="h-auto w-full scale-100 overflow-visible lg:scale-[1.2]" role="img" aria-label="A main PC pinging two connected PCs">
         {[left, right].map((pc) => (
           <line key={pc.x} x1={main.x} y1={main.y} x2={pc.x} y2={pc.y} stroke={GOLD} strokeOpacity="0.5" strokeWidth="3" />
         ))}

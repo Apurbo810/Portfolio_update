@@ -26,7 +26,7 @@ export default function SkillSection({
 }: SkillSectionProps) {
   return (
     <div
-      className="sticky px-4 md:px-8"
+      className="px-4 md:px-8 lg:sticky"
       style={{
         top,
         zIndex: Math.floor(500 - top),
@@ -69,10 +69,13 @@ export default function SkillSection({
             grid-cols-1
             lg:grid-cols-2
             items-center
-            gap-16
-            p-8
+            gap-10
+            p-5
+            sm:p-8
+            lg:gap-16
             lg:p-16
-            min-h-[650px]
+            min-h-0
+            lg:min-h-[650px]
           `}
         >
           {/* TEXT */}
@@ -98,7 +101,7 @@ export default function SkillSection({
                 duration: 0.6,
               }}
               viewport={{ once: false }}
-              className="text-5xl font-black mb-6"
+              className="mb-6 break-words text-3xl font-black sm:text-4xl lg:text-5xl"
             >
               {title}
             </motion.h2>
@@ -111,7 +114,7 @@ export default function SkillSection({
                 duration: 0.6,
               }}
               viewport={{ once: false }}
-              className="opacity-70 text-lg leading-8 mb-10"
+              className="mb-8 text-lg leading-8 opacity-70 sm:mb-10"
             >
               {description}
             </motion.p>
@@ -130,7 +133,7 @@ export default function SkillSection({
               viewport={{
                 once: false,
               }}
-              className="space-y-8"
+              className="space-y-6 sm:space-y-8"
             >
               {skills.map((cat) => (
                 <motion.div
@@ -179,12 +182,15 @@ export default function SkillSection({
             className={`
               ${reverse ? "lg:order-1" : ""}
               flex
+            w-full
               justify-center
               items-center
               relative
+            min-w-0
             `}
           >
             <motion.div
+              className="w-full"
               animate={{
                 y: [0, -12, 0],
               }}

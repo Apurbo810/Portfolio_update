@@ -71,18 +71,18 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* MAIN LAYOUT */}
+        {/* PROJECT PREVIEW */}
         <div className="relative flex items-center gap-6">
-          {/* LEFT BUTTON */}
           <button
+            type="button"
             onClick={prev}
-            className="btn btn-circle btn-lg bg-black/40 hover:bg-black/70 border border-base-300"
+            aria-label="Previous project"
+            className="btn btn-circle btn-lg hidden shrink-0 border border-base-300 bg-black/40 hover:bg-black/70 sm:flex"
           >
             <ChevronLeft size={36} />
           </button>
 
-          {/* PROJECT BOX */}
-          <div className="relative flex-1 border border-base-300 rounded-xl overflow-hidden shadow-xl">
+          <div className="relative h-[65svh] min-h-[360px] flex-1 overflow-hidden rounded-xl border border-base-300 shadow-xl sm:h-[70vh] sm:min-h-[500px]">
             {/* Loading Overlay */}
             {loading && (
               <div className="absolute inset-0 z-10 bg-black/60 flex flex-col items-center justify-center">
@@ -99,18 +99,39 @@ export default function Projects() {
             <iframe
               key={project.link}
               src={project.link}
-              className="w-full h-[70vh] bg-white"
+              title={`${project.title} project preview`}
+              className="h-full w-full bg-white"
               loading="lazy"
               onLoad={() => setLoading(false)}
             />
           </div>
 
-          {/* RIGHT BUTTON */}
           <button
+            type="button"
             onClick={next}
-            className="btn btn-circle btn-lg bg-black/40 hover:bg-black/70 border border-base-300"
+            aria-label="Next project"
+            className="btn btn-circle btn-lg hidden shrink-0 border border-base-300 bg-black/40 hover:bg-black/70 sm:flex"
           >
             <ChevronRight size={36} />
+          </button>
+        </div>
+
+        <div className="mt-4 flex justify-center gap-4 sm:hidden">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous project"
+            className="btn btn-circle btn-md border border-base-300 bg-black/40 hover:bg-black/70"
+          >
+            <ChevronLeft size={28} />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next project"
+            className="btn btn-circle btn-md border border-base-300 bg-black/40 hover:bg-black/70"
+          >
+            <ChevronRight size={28} />
           </button>
         </div>
 

@@ -61,7 +61,7 @@ export default function GameJoystick() {
 
   return (
     <div className="w-full max-w-[600px] mx-auto select-none touch-manipulation">
-      <svg viewBox="0 0 560 380" className="w-full h-auto scale-[1.2] overflow-visible">
+      <svg viewBox="0 0 560 380" className="w-full h-auto scale-100 overflow-visible lg:scale-[1.2]">
         <defs>
           <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#4a3438" />

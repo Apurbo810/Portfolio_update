@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Github, Linkedin } from "lucide-react";
+import CoffeeGuide from "@/app/components/CoffeeGuide";
 
 export default function Hero() {
   const [resetKey, setResetKey] = useState(0);
@@ -32,7 +33,7 @@ export default function Hero() {
 
         {/* Left Side */}
         <div key={resetKey} className="typewriter max-w-xl">
-          <h1 className="text-5xl font-bold text-white">
+          <h1 id="hero-title" className="text-5xl font-bold text-white">
             Hi, I&apos;m Apurbo
           </h1>
 
@@ -93,6 +94,7 @@ export default function Hero() {
         </div>
 
       </div>
+      <CoffeeGuide />
     </section>
   );
 }

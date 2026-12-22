@@ -62,7 +62,7 @@ export default function SkillSphere() {
         width={500}
         height={500}
         id="skillSphere"
-        className="absolute"
+        className="absolute left-1/2 top-1/2 h-auto w-full max-w-[500px] -translate-x-1/2 -translate-y-1/2"
       />
 
       {/* Tags */}
